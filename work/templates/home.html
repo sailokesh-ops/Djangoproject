@@ -1,0 +1,33 @@
+{% extends 'master.html' %}
+
+{% block title %} Home {% endblock title %}
+
+
+{% block body %}  
+     
+    <br> <br> <br>
+
+     <div class="formdata ">
+
+        <form class="form-control p-5" action="{% url 'result'  %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+             
+            <input type="text" placeholder="enter name" name="dishname">
+            <br> <br>
+            <textarea name="dish_desc" placeholder="Description" id=""></textarea>
+            <br><br>
+            <label for="">upload Image</label> <br><br>
+            <input type="file" name="dish_img">
+            <br> <br>
+            <input type="number" placeholder="price" name="dish_price">
+            <br> <br>
+
+            <button class="btn btn-success">submit</button>
+
+
+        </form>
+     </div>
+
+{% endblock body %}
+
+

@@ -1,0 +1,46 @@
+{% extends 'master.html' %}
+
+{% block title %} Result {% endblock title %}
+
+
+{% block body %}  
+
+<style>
+    table {
+        width: 50%;
+        margin: auto;
+        text-align: center;
+    }
+
+    table,
+    th,
+    td {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+</style>
+
+<div class="mt-5">
+<table>
+    <tr>
+        <th>name</th>
+        <th>Description</th>
+        <th>Image</th>
+        <th>Price</th>
+        <th>delete</th>
+        <th>update</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{ i.name}}</td>
+        <td>{{ i.description}}</td>
+        <td><img width="80px" src="{{ i.image.url }}" alt=""></td>
+        <td>{{ i.price}}</td>
+        <td><a class="btn btn-danger" href="{% url 'delete' i.id %}" onclick="return confirm('Are you sure to Delete this Data ?')">Delete</a>
+        </td>
+        <td><a class="btn btn-success" href="{% url 'update' i.id %}">Update</a></td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock body %}

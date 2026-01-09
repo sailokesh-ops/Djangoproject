@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+     <h1>welcome to Update PAge</h1>
+     <a href="{% url 'result'  %}">go to result page</a>
+     <br>
+    <br> <br> <br>
+
+     <div class="formdata">
+
+        <form action="{% url 'update' i.id %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+             
+            <input type="text" placeholder="enter name" name="dishname" value="{{i.name}}">
+            <br> <br>
+            <textarea name="dish_desc" placeholder="Description" id="">{{i.description}}</textarea>
+            <br><br>
+            <label for="">Current Image :</label> <br>
+            <img width="80px" src="{{ i.image.url }}" alt="">
+            <br> <br>
+            <label for="">upload Image</label> <br><br>
+            <input type="file" name="dish_img">
+            <br> <br>
+            <input type="number" placeholder="price" name="dish_price" value="{{i.price}}">
+            <br> <br>
+
+            <button>Update</button>
+
+
+        </form>
+
+
+
+
+
+     </div>
+
+
+
+
+     <script src="{% static 'js/home.js' %}"></script>
+</body>
+</html>
